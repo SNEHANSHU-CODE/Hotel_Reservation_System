@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Reservation - Book Online Now!</title>
+	<link rel="icon" type="image/png" href="/images/booking.png">
+	<link rel="stylesheet" th:href="@{/css/home.css}">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <img src="/images/tab-icon.png" alt="AchiversIT">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#rooms">Rooms</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#services">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#review">Review</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About Me</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-content">
+            <h1>Hotel Reservation</h1>
+            <p>Book Online Now!</p>
+            
+            <div class="hero-buttons">
+                <a href="/reservations/new" class="btn-custom btn-primary-custom">New Reservation</a>
+                <a href="/reservations" class="btn-custom" th:if="${username}">Your Reservations</a>
+                <a href="/auth" class="btn-custom" th:unless="${username}">Your Reservations</a>
+            </div>
+            
+            <div th:if="${username}">
+                <a href="/logout" class="btn-custom" style="margin-top: 20px; display: inline-block;">Sign Out</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rooms Section -->
+    <section id="rooms" class="rooms-section">
+        <div class="container">
+            <h2 class="section-title">Hotel Rooms and Suites</h2>
+            
+            <div class="row">
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="room-card">
+                        <img src='/images/single.jpg' alt="Single Room">
+                        <div class="room-card-body">
+                            <h4 class="room-title">Single Room:</h4>
+                            <p>Perfect for solo travelers. Comfortable and well-appointed with modern amenities.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="room-card">
+                        <img src="/images/double.jpg" alt="Double Room">
+                        <div class="room-card-body">
+                            <h4 class="room-title">Double Room:</h4>
+                            <p>Spacious room perfect for couples. Elegant design with premium comfort features.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="room-card">
+                        <img src="/images/family.jpg" alt="Family Room">
+                        <div class="room-card-body">
+                            <h4 class="room-title">Family Room:</h4>
+                            <p>Large family room with multiple beds. Perfect for family vacations and group stays.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-6 col-md-6 mb-4">
+                    <div class="room-card">
+                        <img src="/images/suite.jpg" alt="Honeymoon Suite">
+                        <div class="room-card-body">
+                            <h4 class="room-title">Honeymoon Suite:</h4>
+                            <p>Luxurious suite with romantic ambiance. Premium amenities for a memorable stay.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services-section">
+        <div class="container">
+            <h2 class="services-title">Our Facilities and Services</h2>
+            
+            <div class="row">
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <h4 class="service-title">Room Service</h4>
+                        <p class="service-desc">Enjoy your stay with excellent and timely room service</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <h4 class="service-title">Free Breakfast</h4>
+                        <p class="service-desc">Enjoy Free breakfast every morning</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h4 class="service-title">Free Parking</h4>
+                        <p class="service-desc">No need to pay any extra charges to park your vehicle</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-4">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-spa"></i>
+                        </div>
+                        <h4 class="service-title">Free Spa</h4>
+                        <p class="service-desc">Relax at the inhouse Spa once every day of your stay</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+	<section id="review" class="review-section">
+	    <div class="container">
+	        <h2 class="section-title">Hotel Review</h2>
+
+	        <div class="carousel-container">
+	            <div class="carousel-track" id="carouselTrack">
+	                <!-- Image 1 -->
+	                <div class="carousel-image-wrapper" data-position="left">
+	                    <img src="/images/one.jpg" alt="Luxury Hotel Room" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Luxury Room</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 2 -->
+	                <div class="carousel-image-wrapper" data-position="center">
+	                    <img src="/images/two.jpg" alt="Hotel Lobby" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Grand Lobby</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 3 -->
+	                <div class="carousel-image-wrapper" data-position="right">
+	                    <img src="/images/three.jpg" alt="Hotel Bedroom" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Comfort Suite</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 4 -->
+	                <div class="carousel-image-wrapper" data-position="hidden">
+	                    <img src="/images/four.jpg" alt="Modern Living" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Modern Living</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 5 -->
+	                <div class="carousel-image-wrapper" data-position="hidden">
+	                    <img src="/images/five.jpg" alt="Hotel Pool" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Swimming Pool</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 6 -->
+	                <div class="carousel-image-wrapper" data-position="hidden">
+	                    <img src="/images/six.jpg" alt="Hotel Spa" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Luxury Spa</p>
+	                    </div>
+	                </div>
+	                
+	                <!-- Image 7 -->
+	                <div class="carousel-image-wrapper" data-position="hidden">
+	                    <img src="/images/seven.jpg" alt="Hotel Restaurant" class="carousel-img">
+	                    <div class="review-overlay">
+	                        <p>Fine Dining</p>
+	                    </div>
+	                </div>
+	            </div>
+
+	            <!-- Navigation Buttons -->
+	            <button class="carousel-nav-btn prev-btn" id="prevBtn">
+	                <span>‹</span>
+	            </button>
+	            <button class="carousel-nav-btn next-btn" id="nextBtn">
+	                <span>›</span>
+	            </button>
+
+	            <!-- Indicators -->
+	            <div class="carousel-indicators-custom" id="carouselIndicators"></div>
+	        </div>
+	    </div>
+	</section>
+
+    <!-- Footer -->
+    <footer id="about" class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-section">
+                        <h4>About Me</h4>
+                        <p><strong>Snehanshu Sekhar Jena</strong></p>
+                        <p>Experienced hotel management professional dedicated to providing exceptional hospitality services.</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-section">
+                        <h4>Social Links</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-github"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                        <p style="margin-top: 15px;">GitHub Account</p>
+                        <p>LinkedIn Account</p>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 mb-4">
+                    <div class="footer-section">
+                        <h4>Contact</h4>
+                        <p><i class="fas fa-map-marker-alt"></i> India</p>
+                        <p><i class="fas fa-phone"></i> +91 XXXX XXXXXX</p>
+                        <p><i class="fas fa-envelope"></i> contact@hotel.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 All rights reserved | Developed By Snehanshu Sekhar Jena | Hotel Reservation</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+	<script th:src="@{/js/home.js}"></script>
+</body>
+</html>

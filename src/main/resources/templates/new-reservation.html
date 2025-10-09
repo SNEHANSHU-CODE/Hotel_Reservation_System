@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Reservation - Hotel Reservation</title>
+	<link rel="icon" type="image/png" href="/images/booking.png">
+    <link rel="stylesheet" th:href="@{/css/new-reservation.css}">
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+			<img src="/images/tab-icon.png" alt="AchiversIT">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reservations">Your Reservations</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/#about">About Me</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>
+                    <span th:if="${isEdit}">Update Reservation</span>
+                    <span th:unless="${isEdit}">New Reservation</span>
+                </h1>
+
+                <div class="hero-buttons">
+                    <a href="/reservations" class="btn-custom">Your Reservations</a>
+                    <a href="/" class="btn-custom btn-outline">Back Home</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <h2 class="section-title">
+                <span th:if="${isEdit}">Update Your Reservation</span>
+                <span th:unless="${isEdit}">Make a New Reservation</span>
+            </h2>
+
+            <!-- Display Error Messages -->
+            <div th:if="${error}" class="alert alert-danger text-center" th:text="${error}"></div>
+            <div th:if="${successMessage}" class="alert alert-success text-center" th:text="${successMessage}"></div>
+
+            <div class="reservation-container">
+                <!-- Form with dynamic action -->
+                <form th:action="@{${isEdit ? '/reservations/update/' + booking.id : '/reservations/new'}}" 
+                      method="post" 
+                      class="reservation-form" 
+                      id="reservationForm">
+
+                <!-- Room Type -->
+                <div class="form-group">
+                    <label for="roomType" class="form-label">Room Type *</label>
+                    <select class="form-select" id="roomType" name="roomType" required>
+                        <option value="">Select Room Type</option>
+                        <option value="Single Standard" 
+                                th:selected="${booking != null and booking.roomType != null and booking.roomType == 'Single Standard'}">
+                            Single Standard
+                        </option>
+                        <option value="Double Standard" 
+                                th:selected="${booking != null and booking.roomType != null and booking.roomType == 'Double Standard'}">
+                            Double Standard
+                        </option>
+                        <option value="Family Standard" 
+                                th:selected="${booking != null and booking.roomType != null and booking.roomType == 'Family Standard'}">
+                            Family Standard
+                        </option>
+                        <option value="Deluxe Suite" 
+                                th:selected="${booking != null and booking.roomType != null and booking.roomType == 'Deluxe Suite'}">
+                            Deluxe Suite
+                        </option>
+                        <option value="Presidential Suite" 
+                                th:selected="${booking != null and booking.roomType != null and booking.roomType == 'Presidential Suite'}">
+                            Presidential Suite
+                        </option>
+                    </select>
+                </div>
+
+                <!-- Check-in Date -->
+                <div class="form-group">
+                    <label for="checkInDate" class="form-label">Check-in Date *</label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="checkInDate" 
+                           name="checkInDate" 
+                           th:value="${checkInDateStr != null} ? ${checkInDateStr} : ''"
+                           required>
+                </div>
+
+                <!-- Check-out Date -->
+                <div class="form-group">
+                    <label for="checkOutDate" class="form-label">Check-out Date *</label>
+                    <input type="date" 
+                           class="form-control" 
+                           id="checkOutDate" 
+                           name="checkOutDate" 
+                           th:value="${checkOutDateStr != null} ? ${checkOutDateStr} : ''"
+                           required>
+                </div>
+
+                <!-- Stay Days (Calculated) -->
+                <div class="form-group">
+                    <label for="stayDaysDisplay" class="form-label">Number of Days</label>
+                    <input type="text" 
+                           class="form-control" 
+                           id="stayDaysDisplay" 
+                           value="0" 
+                           readonly>
+                    <input type="hidden" 
+                           id="stayDays" 
+                           name="stayDays" 
+                           th:value="${booking != null and booking.stayDays != null} ? ${booking.stayDays} : 1">
+                </div>
+
+                <!-- Number of Rooms -->
+                <div class="form-group">
+                    <label for="numRooms" class="form-label">Number of Rooms *</label>
+                    <select class="form-select" id="numRooms" name="numRooms" required>
+                        <option value="">Select Rooms</option>
+                        <option value="1" th:selected="${booking != null and booking.numRooms != null and booking.numRooms == 1}">1</option>
+                        <option value="2" th:selected="${booking != null and booking.numRooms != null and booking.numRooms == 2}">2</option>
+                        <option value="3" th:selected="${booking != null and booking.numRooms != null and booking.numRooms == 3}">3</option>
+                        <option value="4" th:selected="${booking != null and booking.numRooms != null and booking.numRooms == 4}">4</option>
+                        <option value="5" th:selected="${booking != null and booking.numRooms != null and booking.numRooms == 5}">5</option>
+                    </select>
+                </div>
+
+                <!-- Number of Persons -->
+                <div class="form-group">
+                    <label for="numPersons" class="form-label">Number of Persons *</label>
+                    <select class="form-select" id="numPersons" name="numPersons" required>
+                        <option value="">Select Persons</option>
+                        <option value="1" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 1}">1</option>
+                        <option value="2" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 2}">2</option>
+                        <option value="3" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 3}">3</option>
+                        <option value="4" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 4}">4</option>
+                        <option value="5" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 5}">5</option>
+                        <option value="6" th:selected="${booking != null and booking.numPersons != null and booking.numPersons == 6}">6</option>
+                    </select>
+                </div>
+
+                <!-- Number of Children -->
+                <div class="form-group">
+                    <label for="numChildren" class="form-label">Number of Children</label>
+                    <select class="form-select" id="numChildren" name="numChildren">
+                        <option value="0" th:selected="${booking == null or booking.numChildren == null or booking.numChildren == 0}">0</option>
+                        <option value="1" th:selected="${booking != null and booking.numChildren != null and booking.numChildren == 1}">1</option>
+                        <option value="2" th:selected="${booking != null and booking.numChildren != null and booking.numChildren == 2}">2</option>
+                        <option value="3" th:selected="${booking != null and booking.numChildren != null and booking.numChildren == 3}">3</option>
+                        <option value="4" th:selected="${booking != null and booking.numChildren != null and booking.numChildren == 4}">4</option>
+                    </select>
+                </div>
+
+                <!-- Open Buffet -->
+                <div class="form-group">
+                    <label for="openBuffet" class="form-label">Open Buffet</label>
+                    <select class="form-select" id="openBuffet" name="openBuffet">
+                        <option value="NO" th:selected="${booking == null or booking.openBuffet == null or booking.openBuffet == 'NO'}">No</option>
+                        <option value="YES" th:selected="${booking != null and booking.openBuffet != null and booking.openBuffet == 'YES'}">Yes</option>
+                    </select>
+                </div>
+
+                <!-- Submit Button -->
+                <button type="submit" class="btn-submit">
+                    <span th:if="${isEdit}">Update Your Reservation</span>
+                    <span th:unless="${isEdit}">Make Reservation</span>
+                </button>
+            </form>
+            </div>
+        </div>
+    </section>
+
+	<!-- Footer -->
+	    <footer id="about" class="footer">
+	        <div class="container">
+	            <div class="row">
+	                <div class="col-lg-4 mb-4">
+	                    <div class="footer-section">
+	                        <h4>About Me</h4>
+	                        <p><strong>Snehanshu Sekhar Jena</strong></p>
+	                        <p>Experienced hotel management professional dedicated to providing exceptional hospitality services.</p>
+	                    </div>
+	                </div>
+	                
+	                <div class="col-lg-4 mb-4">
+	                    <div class="footer-section">
+	                        <h4>Social Links</h4>
+	                        <div class="social-links">
+	                            <a href="#"><i class="fab fa-github"></i></a>
+	                            <a href="#"><i class="fab fa-linkedin"></i></a>
+	                            <a href="#"><i class="fab fa-twitter"></i></a>
+	                            <a href="#"><i class="fab fa-instagram"></i></a>
+	                        </div>
+	                        <p style="margin-top: 15px;">GitHub Account</p>
+	                        <p>LinkedIn Account</p>
+	                    </div>
+	                </div>
+	                
+	                <div class="col-lg-4 mb-4">
+	                    <div class="footer-section">
+	                        <h4>Contact</h4>
+	                        <p><i class="fas fa-map-marker-alt"></i> India</p>
+	                        <p><i class="fas fa-phone"></i> +91 XXXX XXXXXX</p>
+	                        <p><i class="fas fa-envelope"></i> contact@hotel.com</p>
+	                    </div>
+	                </div>
+	            </div>
+	            
+	            <div class="footer-bottom">
+	                <p>&copy; 2025 All rights reserved | Developed By Snehanshu Sekhar Jena | Hotel Reservation</p>
+	            </div>
+	        </div>
+	    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+	
+	<script th:src="@{/js/new-reservation.js}"></script>
+</body>
+</html>
